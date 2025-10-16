@@ -1,0 +1,175 @@
+/* General Styling */
+body {
+    background-color: #242333;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    font-family: sans-serif;
+    margin: 0;
+}
+
+/* Movie Selection */
+.movie-container {
+    margin: 20px 0;
+}
+
+.movie-container select {
+    background-color: #fff;
+    border: 0;
+    border-radius: 5px;
+    font-size: 14px;
+    margin-left: 10px;
+    padding: 5px 15px;
+    appearance: none;
+}
+
+/* Seat Styling - CRITICAL for seats to show up */
+.seat {
+    background-color: #444451;
+    /* 💥 VITAL DIMENSIONS */
+    height: 12px;
+    width: 15px;
+    margin: 3px;
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+}
+
+.seat.selected {
+    background-color: #6feaf6; /* Blue for selected seats */
+}
+
+.seat.occupied {
+    background-color: #fff; /* White for reserved seats */
+}
+
+.seat:not(.occupied):hover {
+    cursor: pointer;
+    transform: scale(1.2);
+}
+
+.showcase .seat:not(.occupied):hover {
+    cursor: default;
+    transform: none;
+}
+
+/* Seat Arrangement Legend */
+.showcase {
+    background: rgba(0, 0, 0, 0.1);
+    padding: 5px 10px;
+    border-radius: 5px;
+    color: #777;
+    list-style-type: none;
+    display: flex;
+    justify-content: space-between;
+}
+
+.showcase li {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 10px;
+}
+
+.showcase li small {
+    margin-left: 2px;
+}
+
+/* Screen and Seat Map */
+.screen-container {
+    perspective: 1000px;
+    margin: 30px 0;
+}
+
+.screen {
+    background-color: #fff;
+    height: 70px;
+    width: 300px;
+    margin: 15px 0;
+    transform: rotateX(-45deg);
+    box-shadow: 0 3px 10px rgba(255, 255, 255, 0.7);
+}
+
+/* Seat Grid - CRITICAL for arrangement */
+.seat-map {
+    display: grid;
+    /* Defines 8 columns for the 8 seats in the data rows */
+    grid-template-columns: repeat(8, 1fr); 
+}
+
+/* Text and Total */
+.text {
+    margin: 5px 0;
+}
+
+.text span {
+    color: #6feaf6;
+}
+
+/* Confirm Button Styling */
+#confirmBtn {
+    background-color: #6feaf6;
+    color: #242333;
+    border: none;
+    padding: 10px 20px;
+    font-size: 16px;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 20px;
+    font-weight: bold;
+    transition: background-color 0.2s;
+}
+
+#confirmBtn:hover:not(:disabled) {
+    background-color: #4dcddc;
+}
+
+#confirmBtn:disabled {
+    background-color: #555;
+    color: #999;
+    cursor: not-allowed;
+}
+
+/* Recommendation Section Styles */
+.suggestion-container {
+    margin-top: 40px;
+    width: 90%;
+    max-width: 600px;
+    text-align: center;
+}
+
+.suggestion-container h2 {
+    color: #6feaf6;
+    margin-bottom: 15px;
+    font-size: 20px;
+}
+
+.movie-list {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.suggested-movie {
+    background-color: #3b3b52;
+    padding: 10px 15px;
+    border-radius: 5px;
+    text-align: left;
+    width: 150px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+}
+
+.suggested-movie h4 {
+    margin: 0 0 5px 0;
+    font-size: 16px;
+    color: #fff;
+}
+
+.suggested-movie small {
+    display: block;
+    color: #aaa;
+    margin-bottom: 5px;
+}
